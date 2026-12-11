@@ -51,7 +51,6 @@ main {
 }
 
 #letterContainer {
-    margin-left: 0rem;
     margin-bottom: 4rem;
     background-color: #112233;
     display: grid;
