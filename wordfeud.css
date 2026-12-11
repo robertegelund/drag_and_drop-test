@@ -55,7 +55,6 @@ main {
 
 #letterContainer {
     margin-bottom: 4rem;
-    background-color: #112233;
     display: grid;
     grid-template-columns: repeat(4, 12rem);
     gap: 0.2rem;
