@@ -16,7 +16,7 @@ function startDraggingLetter(evt) {
 // Lov til å droppe bokstaver på brettet, men ikke oppå andre bokstaver
 function allowDroppingLetter(evt) {
     const me = evt.target;
-    if(me.className === "ruter") {
+    if(me.className === "ruter" && me.children.length === 0) {
         evt.preventDefault();
     }   
 }
@@ -27,6 +27,10 @@ function dropLetter (evt) {
    
     const idDraggingLetter = evt.dataTransfer.getData("text");
     const draggingLetter = document.getElementById(idDraggingLetter);
+    // Ignorer drop av annet enn brikker (f.eks. markert tekst fra siden)
+    if (!draggingLetter || !draggingLetter.classList.contains("dragLetters")) {
+        return;
+    }
     evt.target.appendChild(draggingLetter);
 
     const inpPoint = dropZone.querySelectorAll(".dragLetters");
