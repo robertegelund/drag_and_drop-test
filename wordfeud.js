@@ -1,13 +1,9 @@
-const L = document.querySelector("#L");
-const E = document.querySelector("#E");
-const D = document.querySelector("#D");
-const E_to = document.querySelector("#E_to");
 const dropZone = document.querySelector("#dropZone");
 const poeng = document.querySelector("#poeng");
 const dragLetters = document.querySelectorAll(".dragLetters")
 
 // Lager Wordfeud-brett med en for-loop
-for (i=0; i<16; i++) {
+for (let i=0; i<16; i++) {
 dropZone.innerHTML += `
     <div class="ruter"></div>`}
 const ruter = dropZone.querySelectorAll(".ruter");
@@ -20,7 +16,7 @@ function startDraggingLetter(evt) {
 // Lov til å droppe bokstaver på brettet, men ikke oppå andre bokstaver
 function allowDroppingLetter(evt) {
     const me = evt.target;
-    if(me.className === "ruter") {
+    if(me.className === "ruter" && me.children.length === 0) {
         evt.preventDefault();
     }   
 }
@@ -31,6 +27,10 @@ function dropLetter (evt) {
    
     const idDraggingLetter = evt.dataTransfer.getData("text");
     const draggingLetter = document.getElementById(idDraggingLetter);
+    // Ignorer drop av annet enn brikker (f.eks. markert tekst fra siden)
+    if (!draggingLetter || !draggingLetter.classList.contains("dragLetters")) {
+        return;
+    }
     evt.target.appendChild(draggingLetter);
 
     const inpPoint = dropZone.querySelectorAll(".dragLetters");
@@ -38,17 +38,16 @@ function dropLetter (evt) {
     for (let i=0; i<inpPoint.length; i++) {
         const valg = Number(inpPoint[i].dataset.points);
         sum += valg;
-        poeng.innerText = `Du har nå ${sum} poeng`;
     }
+    poeng.innerText = `Du har nå ${sum} poeng`;
 }
 
-L.addEventListener("dragstart", startDraggingLetter);
-E.addEventListener("dragstart", startDraggingLetter);
-D.addEventListener("dragstart", startDraggingLetter);
-E_to.addEventListener("dragstart", startDraggingLetter);
+for (const letter of dragLetters) {
+    letter.addEventListener("dragstart", startDraggingLetter);
+}
 
 // Hver rute blir til en dropzone
-for (rute of ruter) {
+for (const rute of ruter) {
     rute.addEventListener("dragover", allowDroppingLetter);
     rute.addEventListener("drop", dropLetter);
 }
