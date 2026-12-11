@@ -1,7 +1,3 @@
-const L = document.querySelector("#L");
-const E = document.querySelector("#E");
-const D = document.querySelector("#D");
-const E_to = document.querySelector("#E_to");
 const dropZone = document.querySelector("#dropZone");
 const poeng = document.querySelector("#poeng");
 const dragLetters = document.querySelectorAll(".dragLetters")
@@ -38,14 +34,13 @@ function dropLetter (evt) {
     for (let i=0; i<inpPoint.length; i++) {
         const valg = Number(inpPoint[i].dataset.points);
         sum += valg;
-        poeng.innerText = `Du har nå ${sum} poeng`;
     }
+    poeng.innerText = `Du har nå ${sum} poeng`;
 }
 
-L.addEventListener("dragstart", startDraggingLetter);
-E.addEventListener("dragstart", startDraggingLetter);
-D.addEventListener("dragstart", startDraggingLetter);
-E_to.addEventListener("dragstart", startDraggingLetter);
+for (const letter of dragLetters) {
+    letter.addEventListener("dragstart", startDraggingLetter);
+}
 
 // Hver rute blir til en dropzone
 for (const rute of ruter) {
