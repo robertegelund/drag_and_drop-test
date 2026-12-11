@@ -7,7 +7,7 @@ const poeng = document.querySelector("#poeng");
 const dragLetters = document.querySelectorAll(".dragLetters")
 
 // Lager Wordfeud-brett med en for-loop
-for (i=0; i<16; i++) {
+for (let i=0; i<16; i++) {
 dropZone.innerHTML += `
     <div class="ruter"></div>`}
 const ruter = dropZone.querySelectorAll(".ruter");
@@ -48,7 +48,7 @@ D.addEventListener("dragstart", startDraggingLetter);
 E_to.addEventListener("dragstart", startDraggingLetter);
 
 // Hver rute blir til en dropzone
-for (rute of ruter) {
+for (const rute of ruter) {
     rute.addEventListener("dragover", allowDroppingLetter);
     rute.addEventListener("drop", dropLetter);
 }
